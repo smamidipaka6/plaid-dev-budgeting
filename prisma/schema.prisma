@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Item {
+  id              String    @id @default(cuid())
+  itemId          String    @unique
+  accessToken     String
+  institutionName String?
+  institutionId   String?
+  cursor          String?
+  lastSynced      DateTime?
+  createdAt       DateTime  @default(now())
+  accounts        Account[]
+}
+
+model Account {
+  id           String        @id @default(cuid())
+  accountId    String        @unique
+  itemId       String
+  item         Item          @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  name         String
+  officialName String?
+  type         String
+  subtype      String?
+  mask         String?
+  balance      Float?
+  transactions Transaction[]
+}
+
+model Transaction {
+  id               String          @id @default(cuid())
+  transactionId    String          @unique
+  accountId        String
+  account          Account         @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  amount           Float
+  date             String
+  name             String
+  merchantName     String?
+  plaidCategory    String?
+  customCategoryId String?
+  customCategory   CustomCategory? @relation(fields: [customCategoryId], references: [id])
+  pending          Boolean         @default(false)
+  isoCurrencyCode  String?
+  removed          Boolean         @default(false)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+}
+
+model CustomCategory {
+  id           String          @id @default(cuid())
+  name         String          @unique
+  color        String          @default("#6366f1")
+  icon         String          @default("💰")
+  isDefault    Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+  transactions Transaction[]
+  rules        CategoryRule[]
+}
+
+model CategoryRule {
+  id               String         @id @default(cuid())
+  customCategoryId String
+  customCategory   CustomCategory @relation(fields: [customCategoryId], references: [id], onDelete: Cascade)
+  matchType        String
+  matchValue       String
+  createdAt        DateTime       @default(now())
+}
