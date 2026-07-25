@@ -43,7 +43,7 @@ export function MultiSelect({
       <Popover.Trigger asChild>
         <button
           className={cn(
-            "flex h-8 items-center justify-between gap-2 rounded-lg border border-[#1e1e1e] bg-[#0a0a0a] px-3 text-[13px] text-[#c0c0c0] transition-colors",
+            "flex h-8 items-center justify-between gap-2 rounded-lg border border-[#1e1e1e] bg-[#0a0a0a] px-3 text-sm text-[#c0c0c0] transition-colors",
             "hover:border-[#2a2a2a] hover:text-[#f0f0f0]",
             "focus:outline-none focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc40]",
             selected.length > 0 && "border-[#7c5cfc40] text-[#f0f0f0]",
@@ -83,7 +83,7 @@ export function MultiSelect({
               <button
                 key={opt.value}
                 onClick={() => toggle(opt.value)}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] text-[#c0c0c0] hover:bg-[#1e1e1e] hover:text-[#f0f0f0] transition-colors text-left"
+                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-[#c0c0c0] hover:bg-[#1e1e1e] hover:text-[#f0f0f0] transition-colors text-left"
               >
                 <div
                   className={cn(
@@ -105,7 +105,7 @@ export function MultiSelect({
               <div className="my-1 h-px bg-[#1e1e1e]" />
               <button
                 onClick={() => onChange([])}
-                className="flex w-full items-center px-2.5 py-1.5 text-[12px] text-[#555] hover:text-[#888] transition-colors rounded-lg"
+                className="flex w-full items-center px-2.5 py-1.5 text-xs text-[#555] hover:text-[#888] transition-colors rounded-lg"
               >
                 Clear all
               </button>

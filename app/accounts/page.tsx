@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 import { PlaidLinkButton } from "@/components/PlaidLink";
 import { formatCurrency } from "@/lib/utils";
 import { RefreshCw, Trash2 } from "lucide-react";
@@ -56,7 +57,7 @@ export default function AccountsPage() {
   };
 
   if (loading) {
-    return <div className="flex items-center justify-center min-h-screen text-[#555] text-[13px]">Loading…</div>;
+    return <div className="flex items-center justify-center min-h-screen text-[#555] text-sm">Loading…</div>;
   }
 
   return (
@@ -65,20 +66,20 @@ export default function AccountsPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-[13px] font-medium text-[#666] uppercase tracking-[0.12em] mb-0.5">Connected</p>
-          <h1 className="text-[24px] font-semibold text-[#f0f0f0] tracking-tight">Accounts</h1>
+          <Text as="p" variant="overline" className="mb-0.5">Connected</Text>
+          <Text as="h1" variant="title">Accounts</Text>
         </div>
         <PlaidLinkButton onSuccess={fetchData} />
       </div>
 
       {items.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-5 text-center">
-          <div className="h-14 w-14 rounded-2xl border border-[#1e1e1e] bg-[#0e0e0e] flex items-center justify-center text-[24px]">
+          <div className="h-14 w-14 rounded-2xl border border-[#1e1e1e] bg-[#0e0e0e] flex items-center justify-center text-xl">
             🏦
           </div>
           <div>
-            <h2 className="text-[14px] font-semibold text-[#d0d0d0] mb-1">No accounts yet</h2>
-            <p className="text-[13px] text-[#666] max-w-xs">
+            <h2 className="text-base font-semibold text-[#d0d0d0] mb-1">No accounts yet</h2>
+            <p className="text-sm text-[#666] max-w-xs">
               Connect your bank or credit card to start pulling in transactions.
             </p>
           </div>
@@ -94,15 +95,15 @@ export default function AccountsPage() {
                 {/* Institution header */}
                 <div className="flex items-center justify-between px-5 py-4 border-b border-[#141414]">
                   <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-xl bg-[#141414] border border-[#1e1e1e] flex items-center justify-center text-[14px]">
+                    <div className="h-9 w-9 rounded-xl bg-[#141414] border border-[#1e1e1e] flex items-center justify-center text-base">
                       🏦
                     </div>
                     <div>
-                      <p className="text-[14px] font-semibold text-[#e0e0e0]">
+                      <p className="text-base font-semibold text-[#e0e0e0]">
                         {item.institutionName || "Unknown Institution"}
                       </p>
                       {item.lastSynced && (
-                        <p className="text-[13px] text-[#666] mt-0.5">
+                        <p className="text-sm text-[#666] mt-0.5">
                           Synced {format(new Date(item.lastSynced), "MMM d 'at' h:mm a")}
                         </p>
                       )}
@@ -139,17 +140,17 @@ export default function AccountsPage() {
                     >
                       <div className="flex items-center gap-3">
                         <div className="h-7 w-7 rounded-md bg-[#141414] border border-[#1a1a1a] flex items-center justify-center">
-                          <span className="text-[14px] text-[#555] font-mono font-medium">
+                          <span className="text-base text-[#555] font-mono font-medium">
                             {acc.mask ?? "••"}
                           </span>
                         </div>
                         <div>
-                          <p className="text-[13px] font-medium text-[#c0c0c0]">{acc.name}</p>
-                          <p className="text-[13px] text-[#666] capitalize">{acc.subtype || acc.type}</p>
+                          <p className="text-sm font-medium text-[#c0c0c0]">{acc.name}</p>
+                          <p className="text-sm text-[#666] capitalize">{acc.subtype || acc.type}</p>
                         </div>
                       </div>
                       {acc.balance !== null && (
-                        <span className="text-[14px] font-semibold text-[#d0d0d0] num">
+                        <span className="text-base font-semibold text-[#d0d0d0] num">
                           {formatCurrency(acc.balance)}
                         </span>
                       )}
@@ -160,8 +161,8 @@ export default function AccountsPage() {
                 {/* Total */}
                 {item.accounts.length > 1 && (
                   <div className="flex justify-between items-center px-5 py-3 border-t border-[#141414] bg-[#0a0a0a]">
-                    <span className="text-[13px] text-[#666] uppercase tracking-[0.1em]">Total</span>
-                    <span className="text-[13px] font-semibold text-[#f0f0f0] num">{formatCurrency(totalBalance)}</span>
+                    <span className="text-sm text-[#666] uppercase tracking-[0.1em]">Total</span>
+                    <span className="text-sm font-semibold text-[#f0f0f0] num">{formatCurrency(totalBalance)}</span>
                   </div>
                 )}
               </div>

@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { textVariants } from "@/components/ui/text";
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
@@ -26,10 +27,7 @@ const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HT
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn(
-        "text-[11px] font-medium text-[#555] uppercase tracking-[0.1em]",
-        className
-      )}
+      className={cn(textVariants({ variant: "eyebrow" }), "text-[#555]", className)}
       {...props}
     />
   )

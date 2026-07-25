@@ -4,6 +4,7 @@ import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { textVariants } from "@/components/ui/text";
 
 const Select = SelectPrimitive.Root;
 const SelectValue = SelectPrimitive.Value;
@@ -15,7 +16,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-8 w-full items-center justify-between rounded-lg border border-[#1e1e1e] bg-[#0a0a0a] px-3 py-1.5 text-[13px] text-[#c0c0c0] transition-colors",
+      "flex h-8 w-full items-center justify-between rounded-lg border border-[#1e1e1e] bg-[#0a0a0a] px-3 py-1.5 text-sm text-[#c0c0c0] transition-colors",
       "focus:outline-none focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc40]",
       "hover:border-[#2a2a2a] hover:text-[#f0f0f0]",
       "disabled:cursor-not-allowed disabled:opacity-30",
@@ -63,7 +64,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-7 pr-2 text-[13px] outline-none",
+      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-7 pr-2 text-sm outline-none",
       "focus:bg-[#1e1e1e] focus:text-[#f0f0f0]",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-30",
       className
@@ -88,10 +89,7 @@ const SelectLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Label
     ref={ref}
-    className={cn(
-      "px-3 py-1 text-[11px] font-medium text-[#444] uppercase tracking-[0.1em]",
-      className
-    )}
+    className={cn(textVariants({ variant: "eyebrow" }), "px-3 py-1 text-[#444]", className)}
     {...props}
   />
 ));

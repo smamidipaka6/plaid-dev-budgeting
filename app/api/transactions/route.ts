@@ -29,8 +29,25 @@ export async function GET(request: NextRequest) {
       ];
     }
 
-    const expenseWhere = { ...where, amount: { gt: 0 } };
-    const creditWhere  = { ...where, amount: { lt: 0 } };
+    // Internal money movement (not real spending/income) — excluded from stats only.
+    const excludedCategories = [
+      "LOAN_PAYMENTS_CREDIT_CARD_PAYMENT", // paying off your own credit card balance
+      "TRANSFER_OUT_INVESTMENT_AND_RETIREMENT_FUNDS", // money moved out to a brokerage/retirement account
+      "TRANSFER_IN_INVESTMENT_AND_RETIREMENT_FUNDS", // money moved in from a brokerage/retirement account
+      "TRANSFER_OUT_ACCOUNT_TRANSFER", // money moved out to another account you own
+      "TRANSFER_IN_ACCOUNT_TRANSFER", // money moved in from another account you own
+    ];
+
+    // `notIn` alone would also drop transactions with no plaidCategory (NULL
+    // never matches notIn), so nulls are explicitly kept via the nested OR.
+    const statsWhere = {
+      ...where,
+      AND: [
+        { OR: [{ plaidCategory: null }, { plaidCategory: { notIn: excludedCategories } }] },
+      ],
+    };
+    const expenseWhere = { ...statsWhere, amount: { gt: 0 } };
+    const creditWhere  = { ...statsWhere, amount: { lt: 0 } };
 
     const [transactions, total, expenseAgg, creditAgg] = await Promise.all([
       prisma.transaction.findMany({
