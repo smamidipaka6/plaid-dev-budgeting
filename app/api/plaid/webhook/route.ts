@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
       const item = await prisma.item.findUnique({ where: { itemId: item_id } });
       if (item) {
         // Trigger sync in background
-        fetch(`${process.env.NEXTAUTH_URL || "http://localhost:3000"}/api/plaid/sync`, {
+        fetch(`${process.env.APP_URL || "http://localhost:3000"}/api/plaid/sync`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ itemId: item.id }),

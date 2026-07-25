@@ -6,28 +6,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-1.5 rounded-lg text-[13px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#7c5cfc] disabled:pointer-events-none disabled:opacity-30 cursor-pointer select-none",
   {
     variants: {
       variant: {
-        default: "bg-indigo-600 text-white hover:bg-indigo-700",
-        destructive: "bg-red-600 text-white hover:bg-red-700",
-        outline: "border border-[#2d3748] bg-transparent text-[#e2e8f0] hover:bg-[#2d3748]",
-        secondary: "bg-[#2d3748] text-[#e2e8f0] hover:bg-[#374151]",
-        ghost: "hover:bg-[#2d3748] text-[#94a3b8] hover:text-[#e2e8f0]",
-        link: "text-indigo-400 underline-offset-4 hover:underline",
+        default:     "bg-[#7c5cfc] text-white hover:bg-[#6d4ef0] active:scale-[0.98]",
+        destructive: "bg-[#2a0f0f] text-[#f87171] border border-[#3d1515] hover:bg-[#3a1515]",
+        outline:     "border border-[#2a2a2a] bg-transparent text-[#c0c0c0] hover:bg-[#141414] hover:border-[#333] hover:text-[#f0f0f0]",
+        secondary:   "bg-[#141414] text-[#c0c0c0] border border-[#1e1e1e] hover:bg-[#1e1e1e] hover:text-[#f0f0f0]",
+        ghost:       "text-[#666] hover:text-[#c0c0c0] hover:bg-[#141414]",
+        link:        "text-[#7c5cfc] underline-offset-4 hover:underline p-0 h-auto",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 px-3 text-xs",
-        lg: "h-10 px-6",
-        icon: "h-9 w-9",
+        default: "h-8 px-3.5 py-1.5",
+        sm:      "h-7 px-2.5 text-[12px]",
+        lg:      "h-9 px-5",
+        icon:    "h-8 w-8",
       },
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
+    defaultVariants: { variant: "default", size: "default" },
   }
 );
 
@@ -41,11 +38,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
     return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
+      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
     );
   }
 );

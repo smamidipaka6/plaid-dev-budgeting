@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePlaidLink } from "react-plaid-link";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
@@ -68,10 +68,9 @@ export function PlaidLinkButton({ onSuccess }: PlaidLinkButtonProps) {
     }
   };
 
-  // Auto-open when token is ready
-  if (linkToken && ready) {
-    open();
-  }
+  useEffect(() => {
+    if (linkToken && ready) open();
+  }, [linkToken, ready, open]);
 
   return (
     <Button onClick={handleClick} disabled={loading}>
