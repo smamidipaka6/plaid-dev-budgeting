@@ -1,54 +1,40 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PlaidLinkButton } from "@/components/PlaidLink";
 import { formatCurrency } from "@/lib/utils";
-import { RefreshCw, Trash2, Building2 } from "lucide-react";
+import { RefreshCw, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 
 interface Account {
-  id: string;
-  accountId: string;
-  name: string;
-  officialName: string | null;
-  type: string;
-  subtype: string | null;
-  mask: string | null;
-  balance: number | null;
+  id: string; accountId: string; name: string;
+  officialName: string | null; type: string;
+  subtype: string | null; mask: string | null; balance: number | null;
 }
-
 interface Item {
-  id: string;
-  itemId: string;
-  institutionName: string | null;
-  lastSynced: string | null;
-  accounts: Account[];
+  id: string; itemId: string; institutionName: string | null;
+  lastSynced: string | null; accounts: Account[];
 }
 
 export default function AccountsPage() {
-  const [items, setItems] = useState<Item[]>([]);
+  const [items,   setItems]   = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState<Record<string, boolean>>({});
 
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/accounts");
+      const res  = await fetch("/api/accounts");
       const data = await res.json();
       setItems(data.items || []);
-    } finally {
-      setLoading(false);
-    }
+    } finally { setLoading(false); }
   }, []);
 
-  useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+  useEffect(() => { fetchData(); }, [fetchData]);
 
   const handleSync = async (itemId: string) => {
-    setSyncing((s) => ({ ...s, [itemId]: true }));
+    setSyncing(s => ({ ...s, [itemId]: true }));
     try {
       await fetch("/api/plaid/sync", {
         method: "POST",
@@ -56,13 +42,11 @@ export default function AccountsPage() {
         body: JSON.stringify({ itemId }),
       });
       await fetchData();
-    } finally {
-      setSyncing((s) => ({ ...s, [itemId]: false }));
-    }
+    } finally { setSyncing(s => ({ ...s, [itemId]: false })); }
   };
 
   const handleRemove = async (itemId: string, name: string) => {
-    if (!confirm(`Remove ${name}? All associated transactions will also be deleted.`)) return;
+    if (!confirm(`Remove ${name}? All transactions will also be deleted.`)) return;
     await fetch("/api/plaid/item", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
@@ -72,124 +56,115 @@ export default function AccountsPage() {
   };
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh] text-[#94a3b8]">
-        Loading...
-      </div>
-    );
+    return <div className="flex items-center justify-center min-h-screen text-[#555] text-[13px]">Loading…</div>;
   }
 
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-4">
-      <div className="flex items-center justify-between">
+    <div className="p-6 max-w-3xl mx-auto space-y-5">
+
+      {/* Header */}
+      <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Accounts</h1>
-          <p className="text-sm text-[#94a3b8] mt-0.5">
-            {items.length} institution{items.length !== 1 ? "s" : ""} connected
-          </p>
+          <p className="text-[13px] font-medium text-[#666] uppercase tracking-[0.12em] mb-0.5">Connected</p>
+          <h1 className="text-[24px] font-semibold text-[#f0f0f0] tracking-tight">Accounts</h1>
         </div>
         <PlaidLinkButton onSuccess={fetchData} />
       </div>
 
       {items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
-          <Building2 className="h-16 w-16 text-[#2d3748]" />
-          <h2 className="text-xl font-semibold text-white">No accounts connected</h2>
-          <p className="text-[#94a3b8] max-w-md">
-            Connect your bank accounts or credit cards to start tracking your finances.
-          </p>
+        <div className="flex flex-col items-center justify-center py-24 gap-5 text-center">
+          <div className="h-14 w-14 rounded-2xl border border-[#1e1e1e] bg-[#0e0e0e] flex items-center justify-center text-[24px]">
+            🏦
+          </div>
+          <div>
+            <h2 className="text-[14px] font-semibold text-[#d0d0d0] mb-1">No accounts yet</h2>
+            <p className="text-[13px] text-[#666] max-w-xs">
+              Connect your bank or credit card to start pulling in transactions.
+            </p>
+          </div>
           <PlaidLinkButton onSuccess={fetchData} />
         </div>
       ) : (
-        <div className="space-y-4">
-          {items.map((item) => {
-            const totalBalance = item.accounts.reduce(
-              (s, a) => s + (a.balance || 0),
-              0
-            );
+        <div className="space-y-3">
+          {items.map(item => {
+            const totalBalance = item.accounts.reduce((s, a) => s + (a.balance || 0), 0);
 
             return (
-              <Card key={item.id}>
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <div key={item.id} className="rounded-xl border border-[#1e1e1e] bg-[#0e0e0e] overflow-hidden">
+                {/* Institution header */}
+                <div className="flex items-center justify-between px-5 py-4 border-b border-[#141414]">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-[#2d3748] flex items-center justify-center text-lg">
+                    <div className="h-9 w-9 rounded-xl bg-[#141414] border border-[#1e1e1e] flex items-center justify-center text-[14px]">
                       🏦
                     </div>
                     <div>
-                      <CardTitle className="text-base text-[#e2e8f0] normal-case tracking-normal">
+                      <p className="text-[14px] font-semibold text-[#e0e0e0]">
                         {item.institutionName || "Unknown Institution"}
-                      </CardTitle>
+                      </p>
                       {item.lastSynced && (
-                        <p className="text-xs text-[#64748b] mt-0.5">
-                          Last synced{" "}
-                          {format(new Date(item.lastSynced), "MMM d 'at' h:mm a")}
+                        <p className="text-[13px] text-[#666] mt-0.5">
+                          Synced {format(new Date(item.lastSynced), "MMM d 'at' h:mm a")}
                         </p>
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => handleSync(item.id)}
                       disabled={syncing[item.id]}
                     >
-                      <RefreshCw
-                        className={`h-4 w-4 ${syncing[item.id] ? "animate-spin" : ""}`}
-                      />
-                      {syncing[item.id] ? "Syncing..." : "Sync"}
+                      <RefreshCw className={`h-3.5 w-3.5 ${syncing[item.id] ? "animate-spin" : ""}`} />
+                      {syncing[item.id] ? "Syncing" : "Sync"}
                     </Button>
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() =>
-                        handleRemove(item.id, item.institutionName || "this institution")
-                      }
-                      className="text-[#64748b] hover:text-red-400"
+                      onClick={() => handleRemove(item.id, item.institutionName || "this account")}
+                      className="text-[#555] hover:text-[#f87171]"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-3.5 w-3.5" />
                     </Button>
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
-                    {item.accounts.map((acc) => (
-                      <div
-                        key={acc.id}
-                        className="flex items-center justify-between py-2 border-b border-[#2d3748]/50 last:border-0"
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="h-8 w-8 rounded-md bg-[#2d3748] flex items-center justify-center text-xs font-medium text-[#94a3b8]">
-                            {acc.mask || "••"}
-                          </div>
-                          <div>
-                            <div className="text-sm font-medium text-[#e2e8f0]">
-                              {acc.name}
-                            </div>
-                            <div className="text-xs text-[#64748b] capitalize">
-                              {acc.subtype || acc.type}
-                            </div>
-                          </div>
-                        </div>
-                        {acc.balance !== null && (
-                          <span className="text-sm font-semibold text-[#e2e8f0]">
-                            {formatCurrency(acc.balance)}
-                          </span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                </div>
 
-                  {item.accounts.length > 1 && (
-                    <div className="mt-3 pt-3 border-t border-[#2d3748] flex justify-between text-sm">
-                      <span className="text-[#64748b]">Total Balance</span>
-                      <span className="font-semibold text-[#e2e8f0]">
-                        {formatCurrency(totalBalance)}
-                      </span>
+                {/* Account rows */}
+                <div>
+                  {item.accounts.map((acc, i) => (
+                    <div
+                      key={acc.id}
+                      className="flex items-center justify-between px-5 py-3"
+                      style={{ borderBottom: i < item.accounts.length - 1 ? "1px solid #0f0f0f" : "none" }}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="h-7 w-7 rounded-md bg-[#141414] border border-[#1a1a1a] flex items-center justify-center">
+                          <span className="text-[14px] text-[#555] font-mono font-medium">
+                            {acc.mask ?? "••"}
+                          </span>
+                        </div>
+                        <div>
+                          <p className="text-[13px] font-medium text-[#c0c0c0]">{acc.name}</p>
+                          <p className="text-[13px] text-[#666] capitalize">{acc.subtype || acc.type}</p>
+                        </div>
+                      </div>
+                      {acc.balance !== null && (
+                        <span className="text-[14px] font-semibold text-[#d0d0d0] num">
+                          {formatCurrency(acc.balance)}
+                        </span>
+                      )}
                     </div>
-                  )}
-                </CardContent>
-              </Card>
+                  ))}
+                </div>
+
+                {/* Total */}
+                {item.accounts.length > 1 && (
+                  <div className="flex justify-between items-center px-5 py-3 border-t border-[#141414] bg-[#0a0a0a]">
+                    <span className="text-[13px] text-[#666] uppercase tracking-[0.1em]">Total</span>
+                    <span className="text-[13px] font-semibold text-[#f0f0f0] num">{formatCurrency(totalBalance)}</span>
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>

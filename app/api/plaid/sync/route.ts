@@ -1,14 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { plaidClient } from "@/lib/plaid";
 import { prisma } from "@/lib/prisma";
-import { applyCategorizationRules } from "@/lib/categorize";
+import { fetchAllRules, matchRules } from "@/lib/categorize";
+import type { CategoryRule } from "@prisma/client";
 
-async function syncItem(item: {
-  id: string;
-  itemId: string;
-  accessToken: string;
-  cursor: string | null;
-}) {
+async function syncItem(
+  item: { id: string; itemId: string; accessToken: string; cursor: string | null },
+  rules: CategoryRule[]
+) {
   let cursor = item.cursor || undefined;
   let hasMore = true;
   let added = 0;
@@ -35,7 +34,7 @@ async function syncItem(item: {
       const plaidCategory = tx.personal_finance_category?.detailed ||
                             tx.personal_finance_category?.primary || null;
 
-      const categoryId = await applyCategorizationRules({
+      const categoryId = matchRules(rules, {
         name: tx.name,
         merchantName: tx.merchant_name,
         plaidCategory,
@@ -148,9 +147,10 @@ export async function POST(request: NextRequest) {
       items = await prisma.item.findMany();
     }
 
+    const rules = await fetchAllRules();
     const results = [];
     for (const item of items) {
-      const result = await syncItem(item);
+      const result = await syncItem(item, rules);
       results.push({ itemId: item.id, ...result });
     }
 

@@ -9,10 +9,15 @@ export function Badge({ className, color, style, children, ...props }: BadgeProp
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium tracking-wide",
         className
       )}
-      style={{ backgroundColor: color ? `${color}20` : undefined, color: color, ...style }}
+      style={{
+        backgroundColor: color ? `${color}18` : "#1e1e1e",
+        color: color ?? "#888",
+        border: `1px solid ${color ? `${color}30` : "#2a2a2a"}`,
+        ...style,
+      }}
       {...props}
     >
       {children}

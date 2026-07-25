@@ -1,14 +1,18 @@
 import { prisma } from "./prisma";
+import type { CategoryRule } from "@prisma/client";
 
-export async function applyCategorizationRules(transaction: {
-  name: string;
-  merchantName?: string | null;
-  plaidCategory?: string | null;
-}): Promise<string | null> {
-  const rules = await prisma.categoryRule.findMany({
-    include: { customCategory: true },
-  });
+export async function fetchAllRules(): Promise<CategoryRule[]> {
+  return prisma.categoryRule.findMany();
+}
 
+export function matchRules(
+  rules: CategoryRule[],
+  transaction: {
+    name: string;
+    merchantName?: string | null;
+    plaidCategory?: string | null;
+  }
+): string | null {
   for (const rule of rules) {
     const val = rule.matchValue.toLowerCase();
     const { matchType } = rule;
