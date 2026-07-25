@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Text } from "@/components/ui/text";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
@@ -137,7 +138,7 @@ export default function CategoriesPage() {
   };
 
   if (loading) {
-    return <div className="flex items-center justify-center min-h-screen text-[#555] text-[13px]">Loading…</div>;
+    return <div className="flex items-center justify-center min-h-screen text-[#555] text-sm">Loading…</div>;
   }
 
   return (
@@ -146,8 +147,8 @@ export default function CategoriesPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-[13px] font-medium text-[#666] uppercase tracking-[0.12em] mb-0.5">Organize</p>
-          <h1 className="text-[24px] font-semibold text-[#f0f0f0] tracking-tight">Categories</h1>
+          <Text as="p" variant="overline" className="mb-0.5">Organize</Text>
+          <Text as="h1" variant="title">Categories</Text>
         </div>
         <div className="flex items-center gap-2">
           <div className="flex flex-col items-end gap-0.5">
@@ -156,7 +157,7 @@ export default function CategoriesPage() {
               {reApplying ? "Running…" : "Re-apply rules"}
             </Button>
             {reApplyResult && (
-              <span className="text-[11px] text-[#555]">
+              <span className="text-xs text-[#555]">
                 {reApplyResult.updated} of {reApplyResult.total} updated
               </span>
             )}
@@ -185,14 +186,14 @@ export default function CategoriesPage() {
             <div className="flex items-start justify-between gap-2 pl-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div
-                  className="h-8 w-8 rounded-lg flex items-center justify-center text-[14px] shrink-0"
+                  className="h-8 w-8 rounded-lg flex items-center justify-center text-base shrink-0"
                   style={{ backgroundColor: `${cat.color}14` }}
                 >
                   {cat.icon}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[13px] font-medium text-[#d0d0d0] truncate">{cat.name}</p>
-                  <p className="text-[13px] text-[#666]">{cat.rules.length} rule{cat.rules.length !== 1 ? "s" : ""}</p>
+                  <p className="text-sm font-medium text-[#d0d0d0] truncate">{cat.name}</p>
+                  <p className="text-sm text-[#666]">{cat.rules.length} rule{cat.rules.length !== 1 ? "s" : ""}</p>
                 </div>
               </div>
 
@@ -210,14 +211,14 @@ export default function CategoriesPage() {
 
             <div className="pl-3 mt-3 pt-3 border-t border-[#141414] flex items-center justify-between">
               <div>
-                <p className="text-[14px] text-[#555] uppercase tracking-[0.1em]">This month</p>
-                <p className="text-[14px] font-semibold num mt-0.5" style={{ color: monthTotals[cat.id] ? cat.color : "#2a2a2a" }}>
+                <p className="text-base text-[#555] uppercase tracking-[0.1em]">This month</p>
+                <p className="text-base font-semibold num mt-0.5" style={{ color: monthTotals[cat.id] ? cat.color : "#2a2a2a" }}>
                   {monthTotals[cat.id] ? formatCurrency(monthTotals[cat.id]) : "—"}
                 </p>
               </div>
               <button
                 onClick={e => { e.stopPropagation(); setManageCat(cat); }}
-                className="text-[13px] text-[#555] hover:text-[#7c5cfc] transition-colors"
+                className="text-sm text-[#555] hover:text-[#7c5cfc] transition-colors"
               >
                 Rules →
               </button>
@@ -260,7 +261,7 @@ export default function CategoriesPage() {
           </DialogHeader>
           {manageCat && (
             <div className="space-y-4">
-              <p className="text-[14px] text-[#666]">
+              <p className="text-base text-[#666]">
                 Auto-assign transactions during sync when they match these rules.
               </p>
 
@@ -268,7 +269,7 @@ export default function CategoriesPage() {
                 <div className="space-y-1.5">
                   {manageCat.rules.map(rule => (
                     <div key={rule.id} className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-[#0a0a0a] border border-[#1a1a1a]">
-                      <p className="text-[14px]">
+                      <p className="text-base">
                         <span className="text-[#666]">{rule.matchType.replace(/_/g, " ")}</span>
                         <span className="text-[#2a2a2a] mx-1">contains</span>
                         <span className="text-[#c0c0c0] font-medium">&ldquo;{rule.matchValue}&rdquo;</span>
@@ -280,11 +281,11 @@ export default function CategoriesPage() {
                   ))}
                 </div>
               ) : (
-                <div className="py-6 text-center text-[#555] text-[14px]">No rules yet</div>
+                <div className="py-6 text-center text-[#555] text-base">No rules yet</div>
               )}
 
               <div className="border-t border-[#1a1a1a] pt-4 space-y-2">
-                <p className="text-[13px] text-[#666] uppercase tracking-[0.1em]">Add Rule</p>
+                <p className="text-sm text-[#666] uppercase tracking-[0.1em]">Add Rule</p>
                 <div className="flex gap-2">
                   <Select value={newRuleType} onValueChange={setNewRuleType}>
                     <SelectTrigger className="w-40 shrink-0">
@@ -331,7 +332,7 @@ function CategoryForm({
   return (
     <div className="space-y-4">
       <div>
-        <label className="text-[13px] text-[#666] uppercase tracking-[0.1em] block mb-1.5">Name</label>
+        <label className="text-sm text-[#666] uppercase tracking-[0.1em] block mb-1.5">Name</label>
         <Input
           placeholder="e.g. Coffee Shops"
           value={name}
@@ -341,13 +342,13 @@ function CategoryForm({
       </div>
 
       <div>
-        <label className="text-[13px] text-[#666] uppercase tracking-[0.1em] block mb-1.5">Icon</label>
+        <label className="text-sm text-[#666] uppercase tracking-[0.1em] block mb-1.5">Icon</label>
         <div className="flex flex-wrap gap-1.5">
           {ICONS_LIST.map(i => (
             <button
               key={i}
               onClick={() => onIcon(i)}
-              className={`h-8 w-8 text-[14px] rounded-lg transition-all ${icon === i ? "bg-[#7c5cfc20] ring-1 ring-[#7c5cfc]" : "hover:bg-[#141414]"}`}
+              className={`h-8 w-8 text-base rounded-lg transition-all ${icon === i ? "bg-[#7c5cfc20] ring-1 ring-[#7c5cfc]" : "hover:bg-[#141414]"}`}
             >
               {i}
             </button>
@@ -356,7 +357,7 @@ function CategoryForm({
       </div>
 
       <div>
-        <label className="text-[13px] text-[#666] uppercase tracking-[0.1em] block mb-1.5">Color</label>
+        <label className="text-sm text-[#666] uppercase tracking-[0.1em] block mb-1.5">Color</label>
         <div className="flex flex-wrap gap-2">
           {COLORS_LIST.map(c => (
             <button

@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/ui/text";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
   SelectGroup, SelectLabel, SelectSeparator,
@@ -184,10 +185,10 @@ export default function TransactionsPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-[13px] font-medium text-[#666] uppercase tracking-[0.12em] mb-0.5">History</p>
-          <h1 className="text-[24px] font-semibold text-[#f0f0f0] tracking-tight">Transactions</h1>
+          <Text as="p" variant="overline" className="mb-0.5">History</Text>
+          <Text as="h1" variant="title">Transactions</Text>
         </div>
-        <div className="text-[14px] text-[#666] num pt-1">{total.toLocaleString()} records</div>
+        <div className="text-base text-[#666] num pt-1">{total.toLocaleString()} records</div>
       </div>
 
       {/* Filters */}
@@ -250,9 +251,9 @@ export default function TransactionsPage() {
             { label: "Credits",        value: formatCurrency(stats.totalCredits),  sub: `${stats.creditCount} refunds / payments`, muted: true },
           ].map(s => (
             <div key={s.label} className="rounded-xl border border-[#1a1a1a] bg-[#0e0e0e] px-4 py-3">
-              <p className="text-[11px] font-medium text-[#444] uppercase tracking-[0.1em] mb-1">{s.label}</p>
-              <p className={`text-[17px] font-semibold num tracking-tight ${s.muted ? "text-[#34d399]" : "text-[#f0f0f0]"}`}>{s.value}</p>
-              <p className="text-[11px] text-[#444] mt-0.5">{s.sub}</p>
+              <Text as="p" variant="eyebrow" className="text-[#444] mb-1">{s.label}</Text>
+              <Text as="p" variant="heading" className={`num tracking-tight ${s.muted ? "text-[#34d399]" : "text-[#f0f0f0]"}`}>{s.value}</Text>
+              <Text as="p" variant="small" className="text-[#444] mt-0.5">{s.sub}</Text>
             </div>
           ))}
         </div>
@@ -263,15 +264,15 @@ export default function TransactionsPage() {
         {/* Column headers */}
         <div className="grid grid-cols-[1fr_auto_auto_auto] gap-4 px-5 py-2.5 border-b border-[#141414]">
           {["Merchant", "Category", "Date", "Amount"].map((h, i) => (
-            <span key={h} className={`text-[14px] font-medium text-[#555] uppercase tracking-[0.12em] ${i === 3 ? "text-right" : ""}`}>{h}</span>
+            <span key={h} className={`text-base font-medium text-[#555] uppercase tracking-[0.12em] ${i === 3 ? "text-right" : ""}`}>{h}</span>
           ))}
         </div>
 
         {loading ? (
-          <div className="py-16 text-center text-[#555] text-[13px]">Loading…</div>
+          <div className="py-16 text-center text-[#555] text-sm">Loading…</div>
         ) : transactions.length === 0 ? (
           <div className="py-16 text-center">
-            <p className="text-[#555] text-[13px]">No transactions found</p>
+            <p className="text-[#555] text-sm">No transactions found</p>
           </div>
         ) : (
           <>
@@ -284,17 +285,17 @@ export default function TransactionsPage() {
                 {/* Merchant */}
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className="h-7 w-7 rounded-lg flex items-center justify-center text-[13px] shrink-0"
+                    className="h-7 w-7 rounded-lg flex items-center justify-center text-sm shrink-0"
                     style={{ backgroundColor: tx.customCategory ? `${tx.customCategory.color}14` : "#111" }}
                   >
                     {tx.customCategory?.icon ?? "·"}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[13px] text-[#d0d0d0] font-medium truncate">
+                    <p className="text-sm text-[#d0d0d0] font-medium truncate">
                       {tx.merchantName || tx.name}
-                      {tx.pending && <span className="ml-1.5 text-[14px] text-[#444] font-normal">pending</span>}
+                      {tx.pending && <span className="ml-1.5 text-base text-[#444] font-normal">pending</span>}
                     </p>
-                    <p className="text-[13px] text-[#666] truncate">{tx.account.item.institutionName || tx.account.name}</p>
+                    <p className="text-sm text-[#666] truncate">{tx.account.item.institutionName || tx.account.name}</p>
                   </div>
                 </div>
 
@@ -308,20 +309,20 @@ export default function TransactionsPage() {
                       {tx.customCategory.icon} {tx.customCategory.name}
                     </Badge>
                   ) : (
-                    <span className="text-[13px] text-[#555] group-hover:text-[#888] transition-colors">+ assign</span>
+                    <span className="text-sm text-[#555] group-hover:text-[#888] transition-colors">+ assign</span>
                   )}
                   {tx.plaidCategory && (
-                    <span className="text-[11px] text-[#666] font-mono tracking-wide">
+                    <span className="text-xs text-[#666] font-mono tracking-wide">
                       {formatPlaidCategory(tx.plaidCategory)} (Plaid)
                     </span>
                   )}
                 </button>
 
                 {/* Date */}
-                <span className="text-[14px] text-[#666] whitespace-nowrap">{formatDateLong(tx.date)}</span>
+                <span className="text-base text-[#666] whitespace-nowrap">{formatDateLong(tx.date)}</span>
 
                 {/* Amount */}
-                <span className={`text-[13px] font-medium num text-right whitespace-nowrap ${tx.amount < 0 ? "text-[#34d399]" : "text-[#d0d0d0]"}`}>
+                <span className={`text-sm font-medium num text-right whitespace-nowrap ${tx.amount < 0 ? "text-[#34d399]" : "text-[#d0d0d0]"}`}>
                   {tx.amount < 0 ? "+" : ""}{formatCurrency(Math.abs(tx.amount))}
                 </span>
               </div>
@@ -330,7 +331,7 @@ export default function TransactionsPage() {
             {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex items-center justify-between px-5 py-3 border-t border-[#141414]">
-                <span className="text-[13px] text-[#666]">Page {page} of {totalPages}</span>
+                <span className="text-sm text-[#666]">Page {page} of {totalPages}</span>
                 <div className="flex gap-1.5">
                   <Button variant="outline" size="icon" onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}>
                     <ChevronLeft className="h-3.5 w-3.5" />
@@ -354,8 +355,8 @@ export default function TransactionsPage() {
           {editTx && (
             <div className="space-y-4">
               <div className="rounded-lg bg-[#0a0a0a] border border-[#1e1e1e] px-4 py-3">
-                <p className="text-[14px] font-medium text-[#f0f0f0]">{editTx.merchantName || editTx.name}</p>
-                <p className="text-[14px] text-[#555] mt-0.5">{formatDateLong(editTx.date)} · {formatCurrency(Math.abs(editTx.amount))}</p>
+                <p className="text-base font-medium text-[#f0f0f0]">{editTx.merchantName || editTx.name}</p>
+                <p className="text-base text-[#555] mt-0.5">{formatDateLong(editTx.date)} · {formatCurrency(Math.abs(editTx.amount))}</p>
               </div>
               <Select value={selectedCatId} onValueChange={setSelectedCatId}>
                 <SelectTrigger><SelectValue placeholder="Select category" /></SelectTrigger>
@@ -380,7 +381,7 @@ export default function TransactionsPage() {
           </DialogHeader>
           {pendingRuleTx && createRuleFor && (
             <div className="space-y-4">
-              <p className="text-[13px] text-[#666]">
+              <p className="text-sm text-[#666]">
                 Always categorize <span className="text-[#d0d0d0]">&ldquo;{pendingRuleTx.merchantName || pendingRuleTx.name}&rdquo;</span> the same way?
               </p>
               <div className="flex gap-2">

@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
@@ -118,8 +119,8 @@ export default function ReportsPage() {
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <p className="text-[13px] font-medium text-[#666] uppercase tracking-[0.12em] mb-0.5">Analysis</p>
-          <h1 className="text-[24px] font-semibold text-[#f0f0f0] tracking-tight">Reports</h1>
+          <Text as="p" variant="overline" className="mb-0.5">Analysis</Text>
+          <Text as="h1" variant="title">Reports</Text>
         </div>
         <div className="flex items-center gap-2">
           <Select value={selectedMonth} onValueChange={setSelectedMonth}>
@@ -154,7 +155,7 @@ export default function ReportsPage() {
       </Card>
 
       {loading ? (
-        <div className="py-16 text-center text-[#555] text-[13px]">Loading…</div>
+        <div className="py-16 text-center text-[#555] text-sm">Loading…</div>
       ) : (
         <>
           {/* Category breakdown + Weekly */}
@@ -164,7 +165,7 @@ export default function ReportsPage() {
               <CardHeader><CardTitle>Category Breakdown — {selectedMonthLabel}</CardTitle></CardHeader>
               <CardContent>
                 {sortedCategories.length === 0 ? (
-                  <div className="py-8 text-center text-[#555] text-[13px]">No data for this month</div>
+                  <div className="py-8 text-center text-[#555] text-sm">No data for this month</div>
                 ) : (
                   <div className="space-y-3">
                     {sortedCategories.map((cat, i) => {
@@ -172,10 +173,10 @@ export default function ReportsPage() {
                       return (
                         <div key={i}>
                           <div className="flex items-center justify-between mb-1.5">
-                            <span className="text-[13px] text-[#c0c0c0]">{cat.icon} {cat.name}</span>
+                            <span className="text-sm text-[#c0c0c0]">{cat.icon} {cat.name}</span>
                             <div className="flex items-center gap-2.5">
-                              <span className="text-[13px] text-[#666] num">{pct.toFixed(0)}%</span>
-                              <span className="text-[13px] font-medium text-[#d0d0d0] num">{formatCurrency(cat.total)}</span>
+                              <span className="text-sm text-[#666] num">{pct.toFixed(0)}%</span>
+                              <span className="text-sm font-medium text-[#d0d0d0] num">{formatCurrency(cat.total)}</span>
                             </div>
                           </div>
                           <div className="h-1 bg-[#141414] rounded-full overflow-hidden">
@@ -188,8 +189,8 @@ export default function ReportsPage() {
                       );
                     })}
                     <div className="pt-3 border-t border-[#141414] flex justify-between">
-                      <span className="text-[14px] text-[#666]">Total</span>
-                      <span className="text-[14px] font-bold text-[#f0f0f0] num">{formatCurrency(grandTotal)}</span>
+                      <span className="text-base text-[#666]">Total</span>
+                      <span className="text-base font-bold text-[#f0f0f0] num">{formatCurrency(grandTotal)}</span>
                     </div>
                   </div>
                 )}
@@ -215,17 +216,17 @@ export default function ReportsPage() {
           {/* Transaction list */}
           <Card className="p-0 overflow-hidden">
             <div className="px-5 py-4 border-b border-[#141414]">
-              <p className="text-[13px] font-medium text-[#555] uppercase tracking-[0.1em]">
+              <p className="text-sm font-medium text-[#555] uppercase tracking-[0.1em]">
                 All Transactions — {selectedMonthLabel}
               </p>
             </div>
             {transactions.length === 0 ? (
-              <div className="py-12 text-center text-[#555] text-[13px]">No transactions this month</div>
+              <div className="py-12 text-center text-[#555] text-sm">No transactions this month</div>
             ) : (
               <>
                 <div className="grid grid-cols-[1fr_auto_auto_auto] gap-4 px-5 py-2 border-b border-[#0f0f0f]">
                   {["Merchant","Category","Date","Amount"].map((h, i) => (
-                    <span key={h} className={`text-[14px] text-[#555] uppercase tracking-[0.12em] font-medium ${i === 3 ? "text-right" : ""}`}>{h}</span>
+                    <span key={h} className={`text-base text-[#555] uppercase tracking-[0.12em] font-medium ${i === 3 ? "text-right" : ""}`}>{h}</span>
                   ))}
                 </div>
                 {transactions.map((tx, i) => (
@@ -234,12 +235,12 @@ export default function ReportsPage() {
                     className="grid grid-cols-[1fr_auto_auto_auto] gap-4 px-5 py-2.5 items-center"
                     style={{ borderBottom: i < transactions.length - 1 ? "1px solid #0f0f0f" : "none" }}
                   >
-                    <span className="text-[13px] text-[#c0c0c0] truncate">{tx.merchantName || tx.name}</span>
-                    <span className="text-[13px] text-[#666]">
+                    <span className="text-sm text-[#c0c0c0] truncate">{tx.merchantName || tx.name}</span>
+                    <span className="text-sm text-[#666]">
                       {tx.customCategory ? `${tx.customCategory.icon} ${tx.customCategory.name}` : "—"}
                     </span>
-                    <span className="text-[14px] text-[#666] whitespace-nowrap">{tx.date}</span>
-                    <span className="text-[13px] font-medium text-[#d0d0d0] num text-right">{formatCurrency(tx.amount)}</span>
+                    <span className="text-base text-[#666] whitespace-nowrap">{tx.date}</span>
+                    <span className="text-sm font-medium text-[#d0d0d0] num text-right">{formatCurrency(tx.amount)}</span>
                   </div>
                 ))}
               </>
