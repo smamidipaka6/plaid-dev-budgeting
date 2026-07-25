@@ -34,7 +34,7 @@ export function Sidebar() {
                 <path d="M2 2h3.5a1.5 1.5 0 0 1 0 3H2V2zm0 3h4a1.5 1.5 0 0 1 0 3H2V5z" fill="white"/>
               </svg>
             </div>
-            <span className="text-[13px] font-semibold tracking-wide text-[#f0f0f0]">
+            <span className="text-sm font-semibold tracking-wide text-[#f0f0f0]">
               Sahit's Budget
             </span>
           </div>
@@ -49,7 +49,7 @@ export function Sidebar() {
                 key={href}
                 href={href}
                 className={cn(
-                  "group flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-150",
+                  "group flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150",
                   active
                     ? "bg-[#7c5cfc14] text-[#f0f0f0]"
                     : "text-[#666] hover:text-[#c0c0c0] hover:bg-[#141414]"
@@ -72,7 +72,7 @@ export function Sidebar() {
 
         {/* Footer */}
         <div className="px-5 py-4 border-t border-[#1e1e1e]">
-          <p className="text-[13px] text-[#333] tracking-wide">PERSONAL</p>
+          <p className="text-sm text-[#333] tracking-wide">PERSONAL</p>
         </div>
       </aside>
 
@@ -85,7 +85,7 @@ export function Sidebar() {
               key={href}
               href={href}
               className={cn(
-                "flex-1 flex flex-col items-center gap-1 py-3 text-[14px] font-medium transition-colors",
+                "flex-1 flex flex-col items-center gap-1 py-3 text-base font-medium transition-colors",
                 active ? "text-[#7c5cfc]" : "text-[#444]"
               )}
             >
